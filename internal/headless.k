@@ -1,5 +1,5 @@
 import gfx;
-import ui;
+import gfx.ui;
 import std;
 import vec;
 import render_gpu;
