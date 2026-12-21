@@ -3,7 +3,7 @@ import gfx.ui;
 import std;
 import vec;
 import render_gpu;
-fn run(cmd: render_gpu::Command, out: u8[>..]&) -> bool {
+inline fn run(cmd: render_gpu::Command, out: u8[>..]&) -> bool {
     if cmd.op == 1 { if !gfx::open_headless(cmd.width, cmd.height) { return false; } out.append(gfx::driver()); return true; }
     if cmd.op == 2 { gfx::close(); return true; }
     if cmd.op == 4 { out.append(gfx::read_pixels(gfx::screen())); return true; }

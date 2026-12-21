@@ -7,7 +7,7 @@ struct State { epoch: i64 = 0, online: bool = false, submitted: i64 = 0, finishe
 root struct Device { info: Adapter = Adapter { .. }, state: State = State { .. }, }
 var current: i64 = 0;
 var serial:  i64 = 0;
-fn gpu_diagnostic(rc: i64) -> const u8[:] {
+inline fn gpu_diagnostic(rc: i64) -> const u8[:] {
     if rc == -1 { return "invalid request"; } if rc == -2 { return "unavailable"; } if rc == -3 { return "device lost"; } if rc == -4 { return "not synchronized"; } return "ok";
 }
 fn enumerate_adapters<Backend>(width: i64, height: i64, budget: i64, d: Device&) -> i64 {
@@ -20,7 +20,7 @@ fn enumerate_adapters<Backend>(width: i64, height: i64, budget: i64, d: Device&)
     d.info = Adapter { driver: name, width: width, height: height, bytes: width * height * 4 };
     d.state = State { epoch: current, online: true, .. }; return current;
 }
-fn ready(s: State, ticket: i64, fence: i64) -> bool {
+inline fn ready(s: State, ticket: i64, fence: i64) -> bool {
     return s.online && ticket == s.epoch && ticket > 0 && fence > 0 && fence == s.submitted && fence == s.finished;
 }
 fn lose<Backend>(d: Device&, ticket: i64) -> bool {
